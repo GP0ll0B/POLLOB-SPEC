@@ -1,0 +1,1407 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gov in Artificial Intelligence — gov.artificialintelligence.com</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .hero-grid {
+      background-color: #0b1220;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: #0f172a;
+      border-bottom-color: #2563eb;
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .toast {
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm sm:text-base text-slate-900 truncate">Gov in Artificial Intelligence</div>
+          <div class="text-xs text-slate-500 mono truncate">gov.artificialintelligence.com · draft-hussain-pollob-spec-00</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          APPROVED
+        </span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 mono">
+          v6.3.1
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1 -mb-px" role="tablist" aria-label="Portal sections">
+      <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">Overview</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="discovery" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">Discovery</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="iana" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">IANA Registry</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="audit" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">Audit Gates</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="validator" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">Validator</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="gemini" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-medium text-slate-600 border-b-2 border-transparent hover:text-slate-900 transition">Gemini AI</button>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="hero-grid text-white border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded text-xs font-medium bg-blue-500/20 text-blue-200 border border-blue-400/30 mono">RFC 8615 · /.well-known/pollob-spec</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium bg-slate-700/60 text-slate-200 border border-slate-600/60 mono">RFC 6838 · application/vnd.pollob-spec-discovery+json</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight max-w-3xl">
+          Gov in Artificial Intelligence
+        </h1>
+        <p class="mt-1 text-sm sm:text-base font-medium text-blue-200">
+          IANA Protocol Parameter Registration &amp; Discovery Portal
+        </p>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          Authoritative metadata endpoint for <span class="mono text-white">draft-hussain-pollob-spec-00</span> by Gazi Pollob Hussain (Lemma 3 Framework). Provides canonical discovery URIs, provisional media type parameters, and governance gate status.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="hero-open-discovery" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition">
+            Inspect Discovery Handshake
+          </button>
+          <button type="button" id="hero-download-bundle" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-sm font-medium transition">
+            Download Submission Bundle (JSON)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+      <!-- TAB: OVERVIEW -->
+      <section id="panel-overview" class="tab-panel active space-y-8">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Spec Version</div>
+            <div class="mt-2 text-2xl font-semibold text-slate-900 mono">6.3.1</div>
+            <div class="mt-1 text-xs text-slate-500">Deterministic seed 42</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Release Disposition</div>
+            <div class="mt-2 text-2xl font-semibold text-emerald-700">APPROVED</div>
+            <div class="mt-1 text-xs text-slate-500">All 5 falsification checks clear</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Agent Delegation</div>
+            <div class="mt-2 text-2xl font-semibold text-slate-900 mono">0%</div>
+            <div class="mt-1 text-xs text-slate-500">Rule G.X enforced</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Gate Signatures</div>
+            <div class="mt-2 text-2xl font-semibold text-slate-900 mono">4 / 4</div>
+            <div class="mt-1 text-xs text-slate-500">G1, G2, G3, G4 SIGNED</div>
+          </div>
+        </div>
+
+        <!-- Canonical Endpoints -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Canonical Discovery Endpoints</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Published under <span class="mono">https://gov.artificialintelligence.com/</span></p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 mono">HTTP/2 · HSTS</span>
+          </div>
+          <div class="divide-y divide-slate-200">
+            <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-slate-500">governance_endpoint</div>
+                <div class="mono text-sm text-slate-900 break-all mt-0.5">https://gov.artificialintelligence.com/</div>
+              </div>
+              <button type="button" data-copy="https://gov.artificialintelligence.com/" class="copy-btn shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy URL</button>
+            </div>
+            <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-slate-500">parameter_register</div>
+                <div class="mono text-sm text-slate-900 break-all mt-0.5">https://gov.artificialintelligence.com/register</div>
+              </div>
+              <button type="button" data-copy="https://gov.artificialintelligence.com/register" class="copy-btn shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy URL</button>
+            </div>
+            <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-slate-500">audit_store</div>
+                <div class="mono text-sm text-slate-900 break-all mt-0.5">https://gov.artificialintelligence.com/audit</div>
+              </div>
+              <button type="button" data-copy="https://gov.artificialintelligence.com/audit" class="copy-btn shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy URL</button>
+            </div>
+            <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-slate-500">well_known_discovery</div>
+                <div class="mono text-sm text-slate-900 break-all mt-0.5">https://gov.artificialintelligence.com/.well-known/pollob-spec</div>
+              </div>
+              <button type="button" data-copy="https://gov.artificialintelligence.com/.well-known/pollob-spec" class="copy-btn shrink-0 self-start sm:self-center px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy URL</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Execution Profile Snapshot -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-semibold text-slate-900 mb-3">Execution Profile</h3>
+            <dl class="space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-2">
+                <dt class="text-slate-500">Owner</dt>
+                <dd class="text-slate-900 font-medium mono">Gazipollobhussain</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-2">
+                <dt class="text-slate-500">Deterministic Mode</dt>
+                <dd class="text-emerald-700 font-medium mono">true (seed: 42)</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-slate-100 pb-2">
+                <dt class="text-slate-500">Target Hardware</dt>
+                <dd class="text-slate-900 font-medium text-right">TPU v6 &amp; NVIDIA H100 SXM5</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-500">Zone</dt>
+                <dd class="text-slate-900 font-medium mono">us-central1</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-semibold text-slate-900 mb-3">Falsification Audit Summary</h3>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="mono text-slate-700">F1_Spectral_Collapse</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium mono">1.6119 &gt;= 1.0000</span>
+              </div>
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="mono text-slate-700">F2_Correctness_Floor</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium mono">95.58% &gt;= 90.0%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="mono text-slate-700">F3_Tail_Risk</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-medium mono">$22,080 &lt;= $22,080</span>
+              </div>
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="mono text-slate-700">F4_Cost_Inefficiency</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium mono">52.6% &gt; 0.0%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs gap-2">
+                <span class="mono text-slate-700">F5_Un_Gated_Release</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium mono">0% Delegation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DISCOVERY -->
+      <section id="panel-discovery" class="tab-panel space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">HTTP/2 Discovery Handshake</h2>
+            <p class="text-sm text-slate-500">Embedded reference exchange for <span class="mono">POLLOB-SPEC-Client/6.3.1</span>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="simulate-handshake-btn" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition">Simulate Handshake</button>
+            <button type="button" id="download-discovery-btn" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium transition">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Request -->
+          <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-300 mono">REQUEST</span>
+              <button type="button" id="copy-request-btn" class="text-xs text-blue-400 hover:text-blue-300 font-medium">Copy</button>
+            </div>
+            <pre id="raw-request" class="p-4 text-xs sm:text-sm text-slate-200 mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <!-- Response -->
+          <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-medium text-emerald-400 mono">RESPONSE · 200 OK</span>
+              <button type="button" id="copy-response-btn" class="text-xs text-blue-400 hover:text-blue-300 font-medium">Copy</button>
+            </div>
+            <pre id="raw-response" class="p-4 text-xs sm:text-sm text-slate-200 mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div id="handshake-result" class="hidden bg-white rounded-xl border border-slate-200 p-5 shadow-sm"></div>
+      </section>
+
+      <!-- TAB: IANA REGISTRY -->
+      <section id="panel-iana" class="tab-panel space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">IANA Protocol Parameter Registration Package</h2>
+            <p class="text-sm text-slate-500">Specification: <span class="mono">draft-hussain-pollob-spec-00</span></p>
+          </div>
+          <button type="button" id="download-bundle-btn" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition">Download Full Bundle</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- RFC 8615 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-semibold text-slate-900">Well-Known URI Registration</h3>
+              <span class="px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 mono">provisional</span>
+            </div>
+            <dl class="space-y-3 text-sm">
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">URI Suffix</dt>
+                <dd class="mt-0.5 font-medium text-slate-900 mono">pollob-spec</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Target Registry</dt>
+                <dd class="mt-0.5 text-slate-800">IANA Well-Known URIs Registry (RFC 8615)</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Change Controller</dt>
+                <dd class="mt-0.5 text-slate-800">Gazi Pollob Hussain (Lemma 3 Framework) &lt;<a href="mailto:aikovenv@gmail.com" class="text-blue-600 hover:underline mono text-xs sm:text-sm">aikovenv@gmail.com</a>&gt;</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Reference Document</dt>
+                <dd class="mt-0.5 text-slate-800 mono">draft-hussain-pollob-spec-00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- RFC 6838 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-semibold text-slate-900">Media Type Registration</h3>
+              <span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 mono">Vendor Tree · +json</span>
+            </div>
+            <dl class="space-y-3 text-sm">
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Type / Subtype</dt>
+                <dd class="mt-0.5 font-medium text-slate-900 mono">application/vnd.pollob-spec-discovery+json</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Target Registry</dt>
+                <dd class="mt-0.5 text-slate-800">IANA Media Types Registry (RFC 6838 · separate from RFC 8615 URI filing)</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Registration Tree</dt>
+                <dd class="mt-0.5 text-slate-800">Vendor Tree (Section 3.2 · Direct Expert Review; Provisional: No)</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Encoding Considerations</dt>
+                <dd class="mt-0.5 text-slate-800">binary; UTF-8 JSON per RFC 8259</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-500">Change Controller</dt>
+                <dd class="mt-0.5 text-slate-800">Gazi Pollob Hussain (Lemma 3 Framework) &lt;<a href="mailto:aikovenv@gmail.com" class="text-blue-600 hover:underline mono text-xs sm:text-sm">aikovenv@gmail.com</a>&gt;</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="text-sm font-semibold text-slate-900">IETF Account &amp; Connected Services</h3>
+              <p class="text-xs text-slate-500 mt-0.5 mono break-all">https://account.ietf.org/app/account/connected</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" data-copy="https://account.ietf.org/app/account/connected" class="copy-btn px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy URL</button>
+              <a href="https://account.ietf.org/app/account/connected" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition">Open IETF Account</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-3 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-900">GitHub</div>
+                <div class="text-xs text-slate-600 mt-0.5"><a href="https://github.com/GP0ll0B" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline mono">@GP0ll0B</a> · Connected Dec 24, 2026</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Connected</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded-lg bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-900">Google</div>
+                <div class="text-xs text-slate-600 mt-0.5">Connected Dec 24, 2026</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Connected</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete RFC 6838 Section 5.6 Registration Template -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">RFC 6838 Section 5.6 Registration Template</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Complete draft template for <span class="mono">application/vnd.pollob-spec-discovery+json</span> (<span class="mono">draft-hussain-pollob-spec-00</span>).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="copy-rfc6838-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Copy Template</button>
+              <button type="button" id="download-rfc6838-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition">Download .txt</button>
+            </div>
+          </div>
+          <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="space-y-1">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Required parameters</div>
+              <p class="text-slate-800">N/A (no required parameters).</p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Optional parameters</div>
+              <p class="text-slate-800">N/A. Per RFC 8259 Section 8.1, UTF-8 is required and no <span class="mono">charset</span> parameter is defined. Versioning uses the JSON <span class="mono">spec_version</span> field.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Intended usage</div>
+              <p class="text-slate-800"><span class="mono font-medium">COMMON</span> · Provisional registration: <span class="mono font-medium">No</span> (required for Vendor Tree per RFC 6838 §5.2.1).</p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Fragment identifier considerations</div>
+              <p class="text-slate-800">N/A (same as <span class="mono">application/json</span> per RFC 8259).</p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Security considerations</div>
+              <p class="text-slate-800 leading-relaxed">All security considerations of RFC 8259 apply. Because this document directs clients to authoritative endpoints (<span class="mono">governance_endpoint</span>, <span class="mono">parameter_register</span>, <span class="mono">audit_store</span>), it MUST be served over HTTPS with HSTS and <span class="mono">X-Content-Type-Options: nosniff</span>. Clients MUST reject non-HTTPS or sanitized placeholder URIs, verify RFC 9530 <span class="mono">Content-Digest</span> over the exact transmitted wire bytes, and verify the Ed25519 <span class="mono">X-Spec-Signature</span> against an out-of-band pinned public key rather than trusting <span class="mono">X-Spec-Public-Key</span> alone.</p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Interoperability considerations</div>
+              <p class="text-slate-800 leading-relaxed">Encoded strictly as UTF-8 JSON per RFC 8259 with <span class="mono">+json</span> structured syntax suffix handling per RFC 6838. Clients verifying Ed25519 signatures MUST canonicalize JSON keys lexicographically with no insignificant whitespace (RFC 8785-style) prior to verification. Standard HTTP validators checking <span class="mono">Content-Digest</span> (RFC 9530) MUST hash exact wire bytes.</p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <div class="text-xs uppercase tracking-wider text-slate-500">Applications that use this media type</div>
+              <p class="text-slate-800 leading-relaxed">POLLOB-SPEC governance discovery clients (e.g., <span class="mono">POLLOB-SPEC-Client/6.3.1</span>), FastAPI discovery services serving <span class="mono">/.well-known/pollob-spec</span>, and browser or CLI verification tools.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-blue-900">
+          <strong class="font-semibold">IANA submission status:</strong> Configured for the <strong>Vendor Tree</strong> (<span class="mono">application/vnd.pollob-spec-discovery+json</span>, <span class="mono">COMMON</span>, Provisional: <span class="mono">No</span>) with all RFC 6838 Section 5.6 fields and Change Controller contact (<span class="mono">aikovenv@gmail.com</span>) populated. RFC 9694 applies only to <em>new top-level media types</em>, so standard RFC 6838 subtype procedures govern here. Note: registering <span class="mono">/.well-known/pollob-spec</span> (RFC 8615) is a separate IANA request.
+        </div>
+      </section>
+
+      <!-- TAB: AUDIT GATES -->
+      <section id="panel-audit" class="tab-panel space-y-6">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900">Governance &amp; Falsification Audit</h2>
+          <p class="text-sm text-slate-500">Gate signature matrix and falsification criteria embedded in the submission bundle.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-center shadow-sm">
+            <div class="text-xs font-medium text-slate-500 mono">Gate G1</div>
+            <div class="mt-2 inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SIGNED</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-center shadow-sm">
+            <div class="text-xs font-medium text-slate-500 mono">Gate G2</div>
+            <div class="mt-2 inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SIGNED</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-center shadow-sm">
+            <div class="text-xs font-medium text-slate-500 mono">Gate G3</div>
+            <div class="mt-2 inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SIGNED</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 text-center shadow-sm">
+            <div class="text-xs font-medium text-slate-500 mono">Gate G4</div>
+            <div class="mt-2 inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">SIGNED</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="px-5 py-3 font-medium">Audit Check</th>
+                <th class="px-5 py-3 font-medium">Status</th>
+                <th class="px-5 py-3 font-medium">Reported Expression</th>
+                <th class="px-5 py-3 font-medium">Note</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-slate-900 mono">F1_Spectral_Collapse</td>
+                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">CLEAR</span></td>
+                <td class="px-5 py-3.5 mono text-xs text-slate-700">1.6119 &gt;= 1.0000</td>
+                <td class="px-5 py-3.5 text-xs text-slate-500">Above spectral floor</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-slate-900 mono">F2_Correctness_Floor</td>
+                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">CLEAR</span></td>
+                <td class="px-5 py-3.5 mono text-xs text-slate-700">95.58% &gt;= 90.0%</td>
+                <td class="px-5 py-3.5 text-xs text-slate-500">+5.58 pts above floor</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-slate-900 mono">F3_Tail_Risk</td>
+                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">CLEAR (AT LIMIT)</span></td>
+                <td class="px-5 py-3.5 mono text-xs text-slate-700">$22,080 &lt;= $22,080</td>
+                <td class="px-5 py-3.5 text-xs text-amber-800">Zero headroom remaining</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-slate-900 mono">F4_Cost_Inefficiency</td>
+                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">CLEAR</span></td>
+                <td class="px-5 py-3.5 mono text-xs text-slate-700">52.6% &gt; 0.0%</td>
+                <td class="px-5 py-3.5 text-xs text-slate-500">Positive efficiency margin</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-slate-900 mono">F5_Un_Gated_Release</td>
+                <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">CLEAR</span></td>
+                <td class="px-5 py-3.5 mono text-xs text-slate-700">0% Agent Delegation</td>
+                <td class="px-5 py-3.5 text-xs text-slate-500">Rule G.X satisfied</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: VALIDATOR -->
+      <section id="panel-validator" class="tab-panel space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">Client Discovery Validator</h2>
+            <p class="text-sm text-slate-500">Paste any raw HTTP/2 discovery response to check media type, headers, spec version, and HTTPS URIs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="load-canonical-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Load Canonical</button>
+            <button type="button" id="load-redacted-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Load Redacted Sample</button>
+            <button type="button" id="load-tampered-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Load Tampered Digest</button>
+            <button type="button" id="run-validator-btn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition">Validate Response</button>
+          </div>
+        </div>
+
+        <textarea id="validator-input" rows="13" class="w-full rounded-xl border border-slate-300 bg-white p-4 text-xs sm:text-sm mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"></textarea>
+
+        <div id="validator-output" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm"></div>
+      </section>
+
+      <!-- TAB: GEMINI AI -->
+      <section id="panel-gemini" class="tab-panel space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/>
+              </svg>
+              Gemini Intelligence
+            </h2>
+            <p class="text-sm text-slate-500">Ask questions about <span class="mono">draft-hussain-pollob-spec-00</span>, discovery headers, RFC 9530 digests, Ed25519 signatures, and audit gates.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="gemini-mode-badge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">Local Grounded Engine</span>
+            <button type="button" id="gemini-toggle-settings" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">API Settings</button>
+            <button type="button" id="gemini-clear-chat" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Clear</button>
+          </div>
+        </div>
+
+        <!-- Optional Live Gemini API Settings -->
+        <div id="gemini-settings-box" class="hidden bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label for="gemini-api-key" class="block text-xs font-medium text-slate-700 mb-1">Gemini API Key (optional, kept in memory only)</label>
+              <input id="gemini-api-key" type="password" placeholder="Leave blank to use built-in local analysis" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm mono focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
+            </div>
+            <div>
+              <label for="gemini-model-select" class="block text-xs font-medium text-slate-700 mb-1">Model</label>
+              <select id="gemini-model-select" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500">
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>When a key is set, prompts are sent to <span class="mono">generativelanguage.googleapis.com</span> with this portal's bundle metadata as context.</span>
+            <button type="button" id="gemini-apply-settings" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition">Apply</button>
+          </div>
+        </div>
+
+        <!-- Prompt Chips -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-prompt="Audit F3_Tail_Risk and summarize the F1-F5 falsification checks." class="gemini-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 text-slate-700 transition">Audit F3 Tail Risk</button>
+          <button type="button" data-prompt="Explain how RFC 9530 Content-Digest and Ed25519 signature verification work here." class="gemini-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 text-slate-700 transition">Explain Digest &amp; Ed25519</button>
+          <button type="button" data-prompt="What is still needed before submitting draft-hussain-pollob-spec-00 to IANA?" class="gemini-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 text-slate-700 transition">Review IANA Gaps</button>
+          <button type="button" data-prompt="Inspect the latest Validator tab output." class="gemini-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 text-slate-700 transition">Inspect Validator Output</button>
+          <button type="button" data-prompt="Summarize signed gates G1-G4 and Rule G.X delegation." class="gemini-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-700 text-slate-700 transition">Summarize G1–G4 Gates</button>
+        </div>
+
+        <!-- Chat Box -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div id="gemini-messages" class="p-4 sm:p-5 space-y-4 max-h-96 overflow-y-auto bg-slate-50/50"></div>
+          <form id="gemini-form" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex gap-2">
+            <input id="gemini-input" type="text" placeholder="Ask Gemini about the spec, discovery response, or audit gates..." class="flex-1 min-w-0 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
+            <button type="submit" id="gemini-send-btn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition shrink-0">Send</button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <div><span class="font-medium text-slate-700">Gov in Artificial Intelligence</span> (<span class="mono">gov.artificialintelligence.com</span>) · <span class="mono">draft-hussain-pollob-spec-00</span> · Gazi Pollob Hussain · <a href="mailto:aikovenv@gmail.com" class="text-blue-600 hover:underline mono">aikovenv@gmail.com</a></div>
+      <div>Local interactive portal preview using embedded bundle metadata.</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-lg" role="status" aria-live="polite"></div>
+
+  <script>
+    const BUNDLE = {
+      title: "IANA Protocol Parameter Registration Submission Package",
+      specification: "draft-hussain-pollob-spec-00",
+      author: "Gazi Pollob Hussain",
+      author_email: "aikovenv@gmail.com",
+      ietf_connected_account: "https://account.ietf.org/app/account/connected",
+      ietf_connected_services: [
+        { provider: "GitHub", handle: "@GP0ll0B", profile_url: "https://github.com/GP0ll0B", connected_date: "2026-12-24", status: "Connected" },
+        { provider: "Google", connected_date: "2026-12-24", status: "Connected" }
+      ],
+      production_domain: "gov.artificialintelligence.com",
+      execution_profile: {
+        owner: "Gazipollobhussain",
+        deterministic_mode: true,
+        seed: 42,
+        target: "TPU v6 & NVIDIA H100 SXM5",
+        zone: "us-central1"
+      },
+      well_known_uri_registration: {
+        uri_suffix: "pollob-spec",
+        target_registry: "IANA Well-Known URIs Registry (RFC 8615)",
+        change_controller: "Gazi Pollob Hussain (Lemma 3 Framework) <aikovenv@gmail.com>",
+        status: "provisional"
+      },
+      media_type_registration: {
+        type_name: "application",
+        subtype_name: "vnd.pollob-spec-discovery+json",
+        target_registry: "IANA Media Types Registry (RFC 6838, updated by RFC 9694)",
+        registration_tree: "Vendor Tree (RFC 6838 Section 3.2)",
+        provisional_registration: "No",
+        required_parameters: "N/A",
+        optional_parameters: "N/A (UTF-8 required per RFC 8259; no charset parameter; versioning via JSON spec_version)",
+        encoding: "binary; UTF-8 JSON per RFC 8259",
+        security_considerations: "RFC 8259 considerations apply. Serve over HTTPS with HSTS and X-Content-Type-Options: nosniff. Reject non-HTTPS or redacted URIs, verify RFC 9530 Content-Digest over exact wire bytes, and verify Ed25519 X-Spec-Signature using an out-of-band pinned public key.",
+        interoperability_considerations: "Strict UTF-8 JSON per RFC 8259 (+json suffix). Canonicalize JSON keys lexicographically with no insignificant whitespace before Ed25519 signature verification; compute RFC 9530 Content-Digest over exact transmitted wire bytes.",
+        applications: "POLLOB-SPEC governance discovery clients (POLLOB-SPEC-Client/6.3.1), FastAPI /.well-known/pollob-spec discovery services, and browser/CLI validators.",
+        intended_usage: "COMMON",
+        fragment_identifier_considerations: "N/A (same as application/json)",
+        change_controller: "Gazi Pollob Hussain (Lemma 3 Framework) <aikovenv@gmail.com>"
+      },
+      discovery_handshake: {
+        request: "GET /.well-known/pollob-spec HTTP/2",
+        host: "gov.artificialintelligence.com",
+        status: "HTTP/2 200 OK",
+        content_type: "application/vnd.pollob-spec-discovery+json",
+        payload: {
+          spec_version: "6.3.1",
+          governance_endpoint: "https://gov.artificialintelligence.com/",
+          parameter_register: "https://gov.artificialintelligence.com/register",
+          audit_store: "https://gov.artificialintelligence.com/audit"
+        }
+      },
+      governance_audit: {
+        rule_g_x_agent_delegation: "0%",
+        release_disposition: "APPROVED",
+        gate_signatures: {
+          G1: "SIGNED",
+          G2: "SIGNED",
+          G3: "SIGNED",
+          G4: "SIGNED"
+        },
+        falsification_audit: {
+          F1_Spectral_Collapse: "CLEAR (1.6119 >= 1.0000)",
+          F2_Correctness_Floor: "CLEAR (95.58% >= 90.0%)",
+          F3_Tail_Risk: "CLEAR ($22,080 <= $22,080)",
+          F4_Cost_Inefficiency: "CLEAR (52.6% > 0.0%)",
+          F5_Un_Gated_Release: "CLEAR (0% Agent Delegation)"
+        }
+      }
+    };
+
+    const RAW_REQUEST = [
+      "GET /.well-known/pollob-spec HTTP/2",
+      "Host: gov.artificialintelligence.com",
+      "User-Agent: POLLOB-SPEC-Client/6.3.1",
+      "Accept: application/vnd.pollob-spec-discovery+json"
+    ].join("\n");
+
+    const DEMO_CONTENT_DIGEST = "sha-256=:DweHw6D3sN4XliqfHzCSr0hlNoxhP+TTLbudXNvjF3Y=:";
+    const DEMO_ED25519_PUBLIC_KEY = "bGhUoNQ5XvPbqVQlIDtcaQfSjc76GS-aHsqoajmaB2U";
+    const DEMO_ED25519_SIGNATURE = "MYbXH8Srxs3pFPPkCQTzSd22YNg-Pr_pYaeuM66OUmUb7Q4fjerWonq14bRIj7SZHa1wDs-wxedUxC8iR-iuDA";
+
+    const CANONICAL_RESPONSE = [
+      "HTTP/2 200 OK",
+      "Content-Type: application/vnd.pollob-spec-discovery+json",
+      "Cache-Control: public, max-age=300",
+      "Access-Control-Allow-Origin: *",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options: nosniff",
+      "Content-Digest: " + DEMO_CONTENT_DIGEST,
+      "X-Spec-Signature: " + DEMO_ED25519_SIGNATURE,
+      "X-Spec-Public-Key: " + DEMO_ED25519_PUBLIC_KEY,
+      "",
+      JSON.stringify(BUNDLE.discovery_handshake.payload, null, 2) + "\n"
+    ].join("\n");
+
+    const REDACTED_SAMPLE_RESPONSE = [
+      "HTTP/2 200 OK",
+      "Content-Type: application/vnd.pollob-spec-discovery+json",
+      "Cache-Control: public, max-age=300",
+      "Access-Control-Allow-Origin: *",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "",
+      JSON.stringify({
+        spec_version: "6.3.1",
+        governance_endpoint: "https://gov.artificialintelligence.com/",
+        parameter_register: "[suspicious link removed]",
+        audit_store: "[suspicious link removed]"
+      }, null, 2)
+    ].join("\n");
+
+    const TAMPERED_DIGEST_RESPONSE = [
+      "HTTP/2 200 OK",
+      "Content-Type: application/vnd.pollob-spec-discovery+json",
+      "Cache-Control: public, max-age=300",
+      "Access-Control-Allow-Origin: *",
+      "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options: nosniff",
+      "Content-Digest: sha-256=:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=:",
+      "X-Spec-Signature: " + DEMO_ED25519_SIGNATURE,
+      "X-Spec-Public-Key: " + DEMO_ED25519_PUBLIC_KEY,
+      "",
+      JSON.stringify(BUNDLE.discovery_handshake.payload, null, 2) + "\n"
+    ].join("\n");
+
+    const EXPECTED_MEDIA_TYPE = "application/vnd.pollob-spec-discovery+json";
+    const SUPPORTED_SPEC_VERSION = "6.3.1";
+    const REQUIRED_URI_FIELDS = ["governance_endpoint", "parameter_register", "audit_store"];
+    const REDACTED_RE = /\[.*?(removed|redacted|suspicious).*?\]/i;
+    const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("Copied to clipboard"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied to clipboard");
+      } catch (e) {
+        showToast("Copy unavailable");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadJson(filename, obj) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded " + filename);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === tabName ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+    }
+
+    function canonicalizeJson(value) {
+      if (value === null || typeof value !== "object") {
+        return JSON.stringify(value);
+      }
+      if (Array.isArray(value)) {
+        return "[" + value.map(canonicalizeJson).join(",") + "]";
+      }
+      const keys = Object.keys(value).sort();
+      return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalizeJson(value[k])).join(",") + "}";
+    }
+
+    function b64UrlToBytes(b64url) {
+      const normalized = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function bytesToB64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function validateDiscoveryText(raw) {
+      const errors = [];
+      const warnings = [];
+      const steps = [];
+      const normalized = raw.replace(/\r\n/g, "\n");
+      const splitIdx = normalized.indexOf("\n\n");
+      if (splitIdx === -1) {
+        return {
+          ok: false,
+          status: null,
+          errors: ["Missing blank line separating HTTP headers from JSON body."],
+          warnings,
+          steps: [{ name: "HTTP Framing", status: "fail", detail: "No blank header/body separator found." }]
+        };
+      }
+
+      const head = normalized.slice(0, splitIdx);
+      const bodyRaw = normalized.slice(splitIdx + 2);
+      const lines = head.split("\n");
+      const statusMatch = /^HTTP\/(?:2|2\.0|1\.1)\s+(\d{3})\b/.exec(lines[0].trim());
+      if (!statusMatch) {
+        return {
+          ok: false,
+          status: null,
+          errors: ["Invalid HTTP status line: " + lines[0]],
+          warnings,
+          steps: [{ name: "HTTP Status Line", status: "fail", detail: lines[0] }]
+        };
+      }
+
+      const status = Number(statusMatch[1]);
+      if (status !== 200) {
+        errors.push("Expected HTTP 200 OK, got " + status + ".");
+        steps.push({ name: "HTTP Status Line", status: "fail", detail: "Got HTTP " + status });
+      } else {
+        steps.push({ name: "HTTP Status Line", status: "pass", detail: "HTTP/2 200 OK" });
+      }
+
+      const headers = {};
+      for (let i = 1; i < lines.length; i++) {
+        const colonIdx = lines[i].indexOf(":");
+        if (colonIdx === -1) {
+          errors.push("Malformed header line: " + lines[i]);
+          continue;
+        }
+        headers[lines[i].slice(0, colonIdx).trim().toLowerCase()] = lines[i].slice(colonIdx + 1).trim();
+      }
+
+      const contentType = (headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+      if (contentType !== EXPECTED_MEDIA_TYPE) {
+        errors.push("Expected Content-Type '" + EXPECTED_MEDIA_TYPE + "', got '" + (headers["content-type"] || "") + "'.");
+        steps.push({ name: "Media Type", status: "fail", detail: headers["content-type"] || "missing" });
+      } else {
+        steps.push({ name: "Media Type", status: "pass", detail: EXPECTED_MEDIA_TYPE });
+      }
+
+      const secNotes = [];
+      if (!(headers["strict-transport-security"] || "").toLowerCase().includes("max-age=")) {
+        warnings.push("Missing or malformed Strict-Transport-Security header.");
+        secNotes.push("HSTS missing");
+      }
+      if (!("cache-control" in headers)) {
+        warnings.push("Missing Cache-Control header.");
+        secNotes.push("Cache-Control missing");
+      }
+      if ((headers["x-content-type-options"] || "").toLowerCase() !== "nosniff") {
+        warnings.push("Recommended header missing: 'X-Content-Type-Options: nosniff'.");
+        secNotes.push("nosniff missing");
+      }
+      steps.push({
+        name: "Security Headers",
+        status: secNotes.length === 0 ? "pass" : "warn",
+        detail: secNotes.length === 0 ? "HSTS, Cache-Control, and nosniff present" : secNotes.join("; ")
+      });
+
+      // Parse JSON body
+      let payload;
+      try {
+        payload = JSON.parse(bodyRaw.trim());
+      } catch (err) {
+        errors.push("Invalid JSON body: " + err.message);
+        steps.push({ name: "JSON Parse", status: "fail", detail: err.message });
+        return { ok: false, status, errors, warnings, steps };
+      }
+
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        errors.push("Discovery body must be a JSON object.");
+        steps.push({ name: "JSON Parse", status: "fail", detail: "Body is not a JSON object" });
+        return { ok: false, status, errors, warnings, steps };
+      }
+      steps.push({ name: "JSON Parse", status: "pass", detail: "Valid JSON object" });
+
+      // RFC 9530 Content-Digest verification
+      const digestHeader = headers["content-digest"] || "";
+      if (!digestHeader) {
+        warnings.push("No Content-Digest header present (RFC 9530 SHA-256 check skipped).");
+        steps.push({ name: "RFC 9530 Content-Digest", status: "warn", detail: "Header not present" });
+      } else {
+        const match = /sha-256=:([A-Za-z0-9+/=]+):/.exec(digestHeader);
+        if (!match) {
+          errors.push("Malformed Content-Digest header (expected sha-256=:<base64>:).");
+          steps.push({ name: "RFC 9530 Content-Digest", status: "fail", detail: "Invalid syntax" });
+        } else if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const hashExact = await window.crypto.subtle.digest("SHA-256", encoder.encode(bodyRaw));
+          const actualExact = bytesToB64(hashExact);
+          const expectedB64 = match[1];
+          if (actualExact === expectedB64) {
+            steps.push({ name: "RFC 9530 Content-Digest", status: "pass", detail: "SHA-256 matches exact wire bytes" });
+          } else {
+            const hashCanon = await window.crypto.subtle.digest("SHA-256", encoder.encode(canonicalizeJson(payload)));
+            const actualCanon = bytesToB64(hashCanon);
+            if (actualCanon === expectedB64) {
+              warnings.push("Content-Digest matches canonical JSON rather than transmitted wire bytes (RFC 9530 mismatch).");
+              steps.push({ name: "RFC 9530 Content-Digest", status: "warn", detail: "Matches canonical JSON, not wire body" });
+            } else {
+              errors.push("Content-Digest SHA-256 mismatch. Expected " + expectedB64 + ", computed " + actualExact + ".");
+              steps.push({ name: "RFC 9530 Content-Digest", status: "fail", detail: "SHA-256 digest mismatch" });
+            }
+          }
+        } else {
+          warnings.push("Web Crypto API unavailable for SHA-256 digest check.");
+          steps.push({ name: "RFC 9530 Content-Digest", status: "warn", detail: "Web Crypto unavailable" });
+        }
+      }
+
+      // Ed25519 signature verification
+      const sigB64u = headers["x-spec-signature"] || "";
+      const pubB64u = headers["x-spec-public-key"] || "";
+      if (!sigB64u || !pubB64u) {
+        warnings.push("Missing X-Spec-Signature or X-Spec-Public-Key header.");
+        steps.push({ name: "Ed25519 Signature", status: "warn", detail: "Signature/key header missing" });
+      } else {
+        try {
+          const pubBytes = b64UrlToBytes(pubB64u);
+          const sigBytes = b64UrlToBytes(sigB64u);
+          if (pubBytes.length !== 32 || sigBytes.length !== 64) {
+            errors.push("Invalid Ed25519 key/signature length (expected 32-byte key, 64-byte signature).");
+            steps.push({ name: "Ed25519 Signature", status: "fail", detail: "Invalid key or signature length" });
+          } else if (window.crypto && window.crypto.subtle) {
+            const canonicalBytes = new TextEncoder().encode(canonicalizeJson(payload));
+            try {
+              const keyObj = await window.crypto.subtle.importKey("raw", pubBytes, { name: "Ed25519" }, false, ["verify"]);
+              const validSig = await window.crypto.subtle.verify({ name: "Ed25519" }, keyObj, sigBytes, canonicalBytes);
+              if (validSig) {
+                steps.push({ name: "Ed25519 Signature", status: "pass", detail: "Verified over canonical JSON (pin key out-of-band)" });
+              } else {
+                errors.push("Ed25519 signature verification failed for canonical JSON payload.");
+                steps.push({ name: "Ed25519 Signature", status: "fail", detail: "Invalid signature" });
+              }
+            } catch (subtleErr) {
+              warnings.push("Browser Web Crypto does not support Ed25519 verification; headers have valid byte lengths (32B key, 64B sig).");
+              steps.push({ name: "Ed25519 Signature", status: "warn", detail: "Headers valid (32B key, 64B sig); verify server-side" });
+            }
+          } else {
+            warnings.push("Web Crypto unavailable; Ed25519 header lengths valid (32B key, 64B sig).");
+            steps.push({ name: "Ed25519 Signature", status: "warn", detail: "Web Crypto unavailable" });
+          }
+        } catch (decodeErr) {
+          errors.push("Invalid Base64url encoding in X-Spec-Signature or X-Spec-Public-Key.");
+          steps.push({ name: "Ed25519 Signature", status: "fail", detail: "Malformed Base64url" });
+        }
+      }
+
+      // Schema & HTTPS URI validation
+      if (typeof payload.spec_version !== "string" || !SEMVER_RE.test(payload.spec_version)) {
+        errors.push("Invalid or missing 'spec_version': " + String(payload.spec_version));
+      } else if (payload.spec_version !== SUPPORTED_SPEC_VERSION) {
+        warnings.push("Client targets spec_version " + SUPPORTED_SPEC_VERSION + ", server returned " + payload.spec_version + ".");
+      }
+
+      let uriErrors = 0;
+      for (const field of REQUIRED_URI_FIELDS) {
+        if (!(field in payload)) {
+          errors.push("Missing required field '" + field + "'.");
+          uriErrors++;
+          continue;
+        }
+        const val = payload[field];
+        if (typeof val !== "string" || !val.trim()) {
+          errors.push("Field '" + field + "' must be a non-empty HTTPS URI.");
+          uriErrors++;
+          continue;
+        }
+        const trimmed = val.trim();
+        if (REDACTED_RE.test(trimmed)) {
+          errors.push("Field '" + field + "' appears sanitized/redacted: " + trimmed);
+          uriErrors++;
+          continue;
+        }
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol !== "https:") {
+            errors.push("Field '" + field + "' must use https:// (got " + parsed.protocol + ").");
+            uriErrors++;
+          }
+          if (/\s/.test(trimmed)) {
+            errors.push("Field '" + field + "' contains whitespace.");
+            uriErrors++;
+          }
+        } catch (e) {
+          errors.push("Field '" + field + "' is not a valid URL: " + trimmed);
+          uriErrors++;
+        }
+      }
+      steps.push({
+        name: "HTTPS URI Schema",
+        status: uriErrors === 0 ? "pass" : "fail",
+        detail: uriErrors === 0 ? "All 3 discovery URIs valid HTTPS" : uriErrors + " URI error(s)"
+      });
+
+      return { ok: errors.length === 0, status, errors, warnings, steps };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderValidationReport(container, report) {
+      const badgeClass = report.ok
+        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+        : "bg-rose-50 text-rose-700 border-rose-200";
+      const badgeLabel = report.ok ? "VALID" : "INVALID";
+
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">${badgeLabel}</span>
+            <span class="text-sm font-medium text-slate-900">HTTP Status: <span class="mono">${report.status === null ? "N/A" : report.status}</span></span>
+          </div>
+          <span class="text-xs text-slate-500">${report.errors.length} error(s) · ${report.warnings.length} warning(s)</span>
+        </div>
+      `;
+
+      if (report.errors.length > 0) {
+        html += `<div class="mt-3"><div class="text-xs font-semibold uppercase tracking-wider text-rose-700 mb-1.5">Errors</div><ul class="space-y-1 text-xs text-rose-700 list-disc pl-5">`;
+        for (const err of report.errors) {
+          html += `<li>${escapeHtml(err)}</li>`;
+        }
+        html += `</ul></div>`;
+      }
+
+      if (report.warnings.length > 0) {
+        html += `<div class="mt-3"><div class="text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1.5">Warnings</div><ul class="space-y-1 text-xs text-amber-800 list-disc pl-5">`;
+        for (const warn of report.warnings) {
+          html += `<li>${escapeHtml(warn)}</li>`;
+        }
+        html += `</ul></div>`;
+      }
+
+      if (report.steps && report.steps.length > 0) {
+        html += `<div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2">`;
+        for (const step of report.steps) {
+          const dotClass = step.status === "pass"
+            ? "bg-emerald-500"
+            : step.status === "warn"
+              ? "bg-amber-500"
+              : "bg-rose-500";
+          const labelClass = step.status === "pass"
+            ? "text-emerald-700"
+            : step.status === "warn"
+              ? "text-amber-800"
+              : "text-rose-700";
+          html += `
+            <div class="flex items-start gap-2 rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs">
+              <span class="w-2 h-2 rounded-full mt-1 shrink-0 ${dotClass}"></span>
+              <div class="min-w-0">
+                <div class="font-medium text-slate-800">${escapeHtml(step.name)}</div>
+                <div class="${labelClass} break-words">${escapeHtml(step.detail)}</div>
+              </div>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+
+      if (report.errors.length === 0 && report.warnings.length === 0) {
+        html += `<p class="mt-3 text-xs text-emerald-700">All required headers, RFC 9530 digest, Ed25519 signature checks, and HTTPS URIs passed.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Init
+    document.getElementById("raw-request").textContent = RAW_REQUEST;
+    document.getElementById("raw-response").textContent = CANONICAL_RESPONSE;
+    const validatorInput = document.getElementById("validator-input");
+    const validatorOutput = document.getElementById("validator-output");
+    validatorInput.value = CANONICAL_RESPONSE;
+    let latestValidatorReport = null;
+    async function runValidator(text, target) {
+      const report = await validateDiscoveryText(text);
+      if (target === validatorOutput) {
+        latestValidatorReport = report;
+      }
+      renderValidationReport(target, report);
+    }
+    runValidator(CANONICAL_RESPONSE, validatorOutput);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => copyText(btn.dataset.copy));
+    });
+
+    document.getElementById("hero-open-discovery").addEventListener("click", () => switchTab("discovery"));
+    document.getElementById("hero-download-bundle").addEventListener("click", () => {
+      downloadJson("draft-hussain-pollob-spec-00-bundle.json", BUNDLE);
+    });
+    document.getElementById("download-bundle-btn").addEventListener("click", () => {
+      downloadJson("draft-hussain-pollob-spec-00-bundle.json", BUNDLE);
+    });
+    document.getElementById("download-discovery-btn").addEventListener("click", () => {
+      downloadJson("pollob-spec-discovery.json", BUNDLE.discovery_handshake.payload);
+    });
+
+    document.getElementById("copy-request-btn").addEventListener("click", () => copyText(RAW_REQUEST));
+    document.getElementById("copy-response-btn").addEventListener("click", () => copyText(CANONICAL_RESPONSE));
+
+    document.getElementById("simulate-handshake-btn").addEventListener("click", async () => {
+      const box = document.getElementById("handshake-result");
+      box.classList.remove("hidden");
+      await runValidator(CANONICAL_RESPONSE, box);
+      showToast("Simulated local discovery check");
+    });
+
+    document.getElementById("load-canonical-btn").addEventListener("click", async () => {
+      validatorInput.value = CANONICAL_RESPONSE;
+      await runValidator(CANONICAL_RESPONSE, validatorOutput);
+    });
+
+    document.getElementById("load-redacted-btn").addEventListener("click", async () => {
+      validatorInput.value = REDACTED_SAMPLE_RESPONSE;
+      await runValidator(REDACTED_SAMPLE_RESPONSE, validatorOutput);
+    });
+
+    document.getElementById("load-tampered-btn").addEventListener("click", async () => {
+      validatorInput.value = TAMPERED_DIGEST_RESPONSE;
+      await runValidator(TAMPERED_DIGEST_RESPONSE, validatorOutput);
+    });
+
+    document.getElementById("run-validator-btn").addEventListener("click", async () => {
+      await runValidator(validatorInput.value, validatorOutput);
+    });
+    // Gemini Intelligence Integration (Local Grounded Engine + Optional Live Gemini API)
+    const geminiState = {
+      apiKey: "",
+      model: "gemini-2.5-flash",
+      messages: [
+        {
+          role: "assistant",
+          text: "Ready to analyze draft-hussain-pollob-spec-00 (v6.3.1), its RFC 9530 Content-Digest, Ed25519 signature headers, IANA submission checklist, and your latest Validator output. Add a Gemini API key in API Settings for live model calls, or ask directly using the built-in grounded engine."
+        }
+      ]
+    };
+
+    const geminiMessagesEl = document.getElementById("gemini-messages");
+    const geminiInputEl = document.getElementById("gemini-input");
+    const geminiModeBadge = document.getElementById("gemini-mode-badge");
+    const geminiSettingsBox = document.getElementById("gemini-settings-box");
+
+    function updateGeminiBadge() {
+      if (geminiState.apiKey) {
+        geminiModeBadge.textContent = "Live · " + geminiState.model;
+        geminiModeBadge.className = "px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+      } else {
+        geminiModeBadge.textContent = "Local Grounded Engine";
+        geminiModeBadge.className = "px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200";
+      }
+    }
+
+    function renderGeminiMessages() {
+      geminiMessagesEl.innerHTML = geminiState.messages.map((m) => {
+        const isUser = m.role === "user";
+        const wrapClass = isUser ? "flex justify-end" : "flex justify-start";
+        const bubbleClass = isUser
+          ? "bg-blue-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-sm max-w-[85%] whitespace-pre-wrap"
+          : "bg-white text-slate-800 border border-slate-200 rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm max-w-[90%] shadow-sm whitespace-pre-wrap leading-relaxed";
+        return `<div class="${wrapClass}"><div class="${bubbleClass}">${escapeHtml(m.text)}</div></div>`;
+      }).join("");
+      geminiMessagesEl.scrollTop = geminiMessagesEl.scrollHeight;
+    }
+
+    function buildSystemContext() {
+      return JSON.stringify({
+        bundle: BUNDLE,
+        discovery_headers: {
+          content_type: "application/vnd.pollob-spec-discovery+json",
+          content_digest: DEMO_CONTENT_DIGEST,
+          x_spec_public_key: DEMO_ED25519_PUBLIC_KEY,
+          x_spec_signature: DEMO_ED25519_SIGNATURE,
+          x_content_type_options: "nosniff"
+        },
+        latest_validator_report: latestValidatorReport
+      }, null, 2);
+    }
+
+    function answerLocally(prompt) {
+      const q = prompt.toLowerCase();
+      if (q.includes("f3") || q.includes("tail") || q.includes("falsification") || q.includes("f1") || q.includes("f5")) {
+        return [
+          "Falsification Audit Summary (draft-hussain-pollob-spec-00):",
+          "• F1_Spectral_Collapse: CLEAR (1.6119 >= 1.0000)",
+          "• F2_Correctness_Floor: CLEAR (95.58% >= 90.0%, +5.58 pts margin)",
+          "• F3_Tail_Risk: CLEAR ($22,080 <= $22,080) — note: sitting exactly at the ceiling with $0 headroom.",
+          "• F4_Cost_Inefficiency: CLEAR (52.6% > 0.0%)",
+          "• F5_Un_Gated_Release: CLEAR (0% Agent Delegation under Rule G.X).",
+          "",
+          "Recommendation: prioritize monitoring F3_Tail_Risk because any increase above $22,080 would flip it from CLEAR to FAIL."
+        ].join("\n");
+      }
+      if (q.includes("digest") || q.includes("9530") || q.includes("ed25519") || q.includes("signature") || q.includes("key")) {
+        return [
+          "Cryptographic Verification Pipeline:",
+          "1. RFC 9530 Content-Digest hashes the exact transmitted wire bytes (including pretty-printing and trailing newline): " + DEMO_CONTENT_DIGEST,
+          "2. X-Spec-Signature is an Ed25519 signature (64 bytes, Base64url) over the RFC 8785-style canonical JSON (sorted keys, no whitespace).",
+          "3. X-Spec-Public-Key (" + DEMO_ED25519_PUBLIC_KEY + ") is a 32-byte raw Ed25519 key in Base64url. For production security, clients must pin this public key out-of-band rather than trusting the header alone."
+        ].join("\n");
+      }
+      if (q.includes("iana") || q.includes("rfc 8615") || q.includes("rfc 6838") || q.includes("submit") || q.includes("gap")) {
+        return [
+          "IANA Registration Status:",
+          "• RFC 8615 (Well-Known URI): suffix 'pollob-spec' (provisional), change controller Gazi Pollob Hussain (Lemma 3 Framework) <aikovenv@gmail.com>.",
+          "• RFC 6838 (Media Type): 'application/vnd.pollob-spec-discovery+json', encoding 'binary; UTF-8 JSON per RFC 8259'.",
+          "",
+          "All RFC 6838 Section 5.6 template fields are now populated in the IANA Registry tab (Required/Optional parameters, Security, Interoperability, Applications, Intended usage, Fragment identifiers).",
+          "Registration status:",
+          "• Configured as Vendor Tree (vnd.pollob-spec-discovery+json, COMMON, Provisional: No) for direct IANA Expert Review.\n• RFC 9694 only governs new top-level media types; RFC 8615 /.well-known/pollob-spec is a separate filing."
+        ].join("\n");
+      }
+      if (q.includes("validator") || q.includes("inspect") || q.includes("error") || q.includes("warning")) {
+        if (!latestValidatorReport) {
+          return "No validator run recorded yet. Open the Validator tab and click Validate Response first.";
+        }
+        const statusLine = "Latest Validator Status: " + (latestValidatorReport.ok ? "VALID" : "INVALID") + " (HTTP " + (latestValidatorReport.status ?? "N/A") + ")";
+        const errLine = latestValidatorReport.errors.length
+          ? "Errors (" + latestValidatorReport.errors.length + "): " + latestValidatorReport.errors.join(" | ")
+          : "Errors: none";
+        const warnLine = latestValidatorReport.warnings.length
+          ? "Warnings (" + latestValidatorReport.warnings.length + "): " + latestValidatorReport.warnings.join(" | ")
+          : "Warnings: none";
+        return [statusLine, errLine, warnLine].join("\n");
+      }
+      if (q.includes("gate") || q.includes("g1") || q.includes("g2") || q.includes("g3") || q.includes("g4") || q.includes("delegation") || q.includes("rule g")) {
+        return [
+          "Governance Gate Signatures:",
+          "• G1: SIGNED",
+          "• G2: SIGNED",
+          "• G3: SIGNED",
+          "• G4: SIGNED",
+          "• Release Disposition: APPROVED",
+          "• Rule G.X Agent Delegation: 0%",
+          "Note: In the bundle JSON, G1–G4 are currently string markers; bind them to detached cryptographic signatures before external audit."
+        ].join("\n");
+      }
+      return [
+        "Overview for draft-hussain-pollob-spec-00 (v6.3.1):",
+        "• Domain: gov.artificialintelligence.com (endpoints: /, /register, /audit, /.well-known/pollob-spec)",
+        "• Contact: Gazi Pollob Hussain <aikovenv@gmail.com>",
+        "• Execution Profile: Gazipollobhussain, deterministic_mode=true, seed=42, TPU v6 & NVIDIA H100 SXM5 (us-central1)",
+        "• Status: APPROVED with 4/4 gates SIGNED and 0% agent delegation.",
+        "",
+        "Try asking about F3_Tail_Risk, Content-Digest / Ed25519, IANA gaps, G1–G4 gates, or the latest Validator output."
+      ].join("\n");
+    }
+
+    async function callLiveGemini(prompt) {
+      const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(geminiState.model) + ":generateContent?key=" + encodeURIComponent(geminiState.apiKey);
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: "You are Gemini embedded inside the gov.artificialintelligence.com portal. Answer concisely and accurately using only this grounded specification context:\n" + buildSystemContext()
+            }]
+          },
+          contents: [{ role: "user", parts: [{ text: prompt }] }]
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error("Gemini API HTTP " + res.status + ": " + errText.slice(0, 180));
+      }
+      const data = await res.json();
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+        ? data.candidates[0].content.parts.map((p) => p.text || "").join("")
+        : "";
+      if (!text) {
+        throw new Error("Gemini API returned an empty response.");
+      }
+      return text;
+    }
+
+    async function handleGeminiSubmit(rawPrompt) {
+      const prompt = rawPrompt.trim();
+      if (!prompt) return;
+      geminiState.messages.push({ role: "user", text: prompt });
+      renderGeminiMessages();
+      geminiInputEl.value = "";
+
+      const sendBtn = document.getElementById("gemini-send-btn");
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Thinking...";
+
+      let reply;
+      if (geminiState.apiKey) {
+        try {
+          reply = await callLiveGemini(prompt);
+        } catch (err) {
+          reply = "Live Gemini API call failed (" + err.message + "). Falling back to local grounded analysis:\n\n" + answerLocally(prompt);
+        }
+      } else {
+        reply = answerLocally(prompt);
+      }
+
+      geminiState.messages.push({ role: "assistant", text: reply });
+      renderGeminiMessages();
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send";
+    }
+
+    document.getElementById("gemini-toggle-settings").addEventListener("click", () => {
+      geminiSettingsBox.classList.toggle("hidden");
+    });
+
+    document.getElementById("gemini-apply-settings").addEventListener("click", () => {
+      geminiState.apiKey = document.getElementById("gemini-api-key").value.trim();
+      geminiState.model = document.getElementById("gemini-model-select").value;
+      updateGeminiBadge();
+      geminiSettingsBox.classList.add("hidden");
+      showToast(geminiState.apiKey ? "Live Gemini mode enabled" : "Using local grounded engine");
+    });
+
+    document.getElementById("gemini-clear-chat").addEventListener("click", () => {
+      geminiState.messages = [
+        { role: "assistant", text: "Conversation cleared. Ask anything about draft-hussain-pollob-spec-00, its headers, or the latest Validator output." }
+      ];
+      renderGeminiMessages();
+    });
+
+    document.getElementById("gemini-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleGeminiSubmit(geminiInputEl.value);
+    });
+
+    document.querySelectorAll(".gemini-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        handleGeminiSubmit(chip.dataset.prompt);
+      });
+    });
+
+    const RFC6838_TEMPLATE_TEXT = [
+      "Type name: application",
+      "Subtype name: vnd.pollob-spec-discovery+json",
+      "Required parameters: N/A",
+      "Optional parameters: N/A (UTF-8 required per RFC 8259 Section 8.1; no charset parameter; versioning carried in JSON spec_version)",
+      "Encoding considerations: binary; UTF-8 JSON per RFC 8259",
+      "Security considerations: All security considerations of RFC 8259 apply. Serve over HTTPS with Strict-Transport-Security and X-Content-Type-Options: nosniff. Reject non-HTTPS or sanitized placeholder URIs. Verify RFC 9530 Content-Digest over exact transmitted wire bytes and verify Ed25519 X-Spec-Signature against an out-of-band pinned public key rather than trusting X-Spec-Public-Key alone.",
+      "Interoperability considerations: Strict UTF-8 JSON per RFC 8259 (+json structured syntax suffix). Clients verifying Ed25519 signatures must canonicalize JSON keys lexicographically without insignificant whitespace prior to verification. RFC 9530 Content-Digest must be computed over exact transmitted wire bytes.",
+      "Published specification: draft-hussain-pollob-spec-00",
+      "Applications that use this media type: POLLOB-SPEC governance discovery clients (POLLOB-SPEC-Client/6.3.1), FastAPI /.well-known/pollob-spec discovery services, and browser or CLI verification tools.",
+      "Fragment identifier considerations: N/A (same as application/json)",
+      "Additional information:",
+      "  Deprecated alias names for this type: N/A",
+      "  Magic number(s): N/A",
+      "  File extension(s): .json",
+      "  Macintosh file type code(s): N/A",
+      "Person & email address to contact for further information: Gazi Pollob Hussain <aikovenv@gmail.com>",
+      "Intended usage: COMMON",
+      "Provisional registration?: No (vendor-tree requests must select No per RFC 6838 Section 5.2.1)",
+      "Restrictions on usage: N/A",
+      "Author: Gazi Pollob Hussain (Lemma 3 Framework) <aikovenv@gmail.com>",
+      "Change controller: Gazi Pollob Hussain (Lemma 3 Framework) <aikovenv@gmail.com>"
+    ].join("\n");
+
+    document.getElementById("copy-rfc6838-btn").addEventListener("click", () => {
+      copyText(RFC6838_TEMPLATE_TEXT);
+    });
+
+    document.getElementById("download-rfc6838-btn").addEventListener("click", () => {
+      const blob = new Blob([RFC6838_TEMPLATE_TEXT + "\n"], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rfc6838-pollob-spec-discovery.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded rfc6838-pollob-spec-discovery.txt");
+    });
+
+    updateGeminiBadge();
+    renderGeminiMessages();
+  </script>
+</body>
+</html>
+```
