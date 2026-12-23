@@ -1,0 +1,11 @@
+{
+  "spec_version": "6.3.1",
+  "governance_endpoint": "https://gov.artificialintelligence.com/",
+  "parameter_register": "https://gov.artificialintelligence.com/register",
+  "audit_store": "https://gov.artificialintelligence.com/audit",
+  "well_known_uri": "/.well-known/pollob-spec",
+  "media_type": "application/vnd.pollob-spec-discovery+json",
+  "production_domain": "gov.artificialintelligence.com",
+  "change_controller": "Gazi Pollob Hussain",
+  "contact_email": "aikovenv@gmail.com"
+}
