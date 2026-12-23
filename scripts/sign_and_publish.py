@@ -12,6 +12,7 @@ from jsonschema import FormatChecker, ValidationError, validate
 
 
 DISCOVERY_PATH = Path(".well-known/pollob-spec-discovery.json")
+WELL_KNOWN_PATH = Path(".well-known/pollob-spec")
 SCHEMA_PATH = Path("schemas/pollob-spec-discovery-v6.3.1.schema.json")
 HTML_PATH = Path("index.html")
 
@@ -76,6 +77,7 @@ def main():
         allow_nan=False,
     ) + "\n"
     DISCOVERY_PATH.write_text(formatted_wire_str, encoding="utf-8", newline="\n")
+    WELL_KNOWN_PATH.write_text(formatted_wire_str, encoding="utf-8", newline="\n")
     wire_bytes = formatted_wire_str.encode("utf-8")
 
     sha256_b64 = base64.b64encode(hashlib.sha256(wire_bytes).digest()).decode("ascii")

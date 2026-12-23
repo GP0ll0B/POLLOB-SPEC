@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - ".well-known/pollob-spec-discovery.json"
+      - ".well-known/pollob-spec"
       - "schemas/pollob-spec-discovery-v6.3.1.schema.json"
       - "scripts/sign_and_publish.py"
       - "index.html"
@@ -52,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .well-known/pollob-spec-discovery.json index.html
+          git add .well-known/pollob-spec-discovery.json .well-known/pollob-spec index.html
           if git diff --cached --quiet; then
             echo "No signed artifact changes detected."
           else
