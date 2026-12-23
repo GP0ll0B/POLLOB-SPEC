@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from jsonschema import FormatChecker, ValidationError, validate
 
 
-DISCOVERY_PATH = Path(".well-known/pollob-spec-discovery.json")
+DISCOVERY_PATH = Path(".well-known/pollob-spec")
 SCHEMA_PATH = Path("schemas/pollob-spec-discovery-v6.3.1.schema.json")
 HTML_PATH = Path("index.html")
 
