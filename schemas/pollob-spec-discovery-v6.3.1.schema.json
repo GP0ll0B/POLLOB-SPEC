@@ -8,12 +8,7 @@
     "spec_version",
     "governance_endpoint",
     "parameter_register",
-    "audit_store",
-    "well_known_uri",
-    "media_type",
-    "production_domain",
-    "change_controller",
-    "contact_email"
+    "audit_store"
   ],
   "properties": {
     "spec_version": {
@@ -27,22 +22,6 @@
     },
     "audit_store": {
       "$ref": "#/$defs/httpsUrl"
-    },
-    "well_known_uri": {
-      "const": "/.well-known/pollob-spec"
-    },
-    "media_type": {
-      "const": "application/vnd.pollob-spec-discovery+json"
-    },
-    "production_domain": {
-      "const": "gov.artificialintelligence.com"
-    },
-    "change_controller": {
-      "const": "Gazi Pollob Hussain"
-    },
-    "contact_email": {
-      "type": "string",
-      "format": "email"
     }
   },
   "$defs": {
