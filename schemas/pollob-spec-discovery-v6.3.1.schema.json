@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gov.artificialintelligence.com/schemas/pollob-spec-discovery-v6.3.1.schema.json",
+  "$id": "https://gp0ll0b.github.io/POLLOB-SPEC/schemas/pollob-spec-discovery-v6.3.1.schema.json",
   "title": "POLLOB-SPEC discovery document",
   "type": "object",
   "additionalProperties": false,

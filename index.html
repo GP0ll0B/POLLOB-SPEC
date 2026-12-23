@@ -36,8 +36,7 @@
         <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight max-w-2xl">A machine-readable way to discover an AI governance endpoint</h1>
         <p class="mt-4 text-slate-300 max-w-2xl leading-relaxed">
           POLLOB-SPEC proposes a well-known URI, <span class="mono text-white">/.well-known/pollob-spec.json</span>,
-          that returns JSON pointing clients at a deployment's <span class="mono">governance_endpoint</span>,
-          <span class="mono">parameter_register</span>, and <span class="mono">audit_store</span>.
+          that returns JSON pointing clients to the project's governance overview, registration status, and audit status pages.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="./.well-known/pollob-spec.json" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition">View discovery document</a>
@@ -80,14 +79,15 @@
         </p>
         <pre class="mt-3 bg-slate-950 text-slate-200 rounded-xl p-4 text-xs sm:text-sm mono overflow-x-auto leading-relaxed">{
   "spec_version": "6.3.1",
-  "governance_endpoint": "https://gov.artificialintelligence.com/",
-  "parameter_register": "https://gov.artificialintelligence.com/register",
-  "audit_store": "https://gov.artificialintelligence.com/audit"
+  "governance_endpoint": "https://gp0ll0b.github.io/POLLOB-SPEC/",
+  "parameter_register": "https://gp0ll0b.github.io/POLLOB-SPEC/register/",
+  "audit_store": "https://gp0ll0b.github.io/POLLOB-SPEC/audit/"
 }</pre>
         <div class="mt-3 rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-blue-900">
           <strong>Hosting note.</strong> The discovery file uses a <span class="mono">.json</span> suffix so GitHub Pages serves it as
           <span class="mono">application/json</span>. The currently served path and future IANA filing should use the same suffix.
-          The proposed governance URLs have not been independently checked for availability.
+          The production hostname previously proposed for this project did not resolve during verification. These project Pages
+          URLs are the intended targets; Pages is not live until the repository owner enables the GitHub Actions Pages source.
         </div>
       </section>
 
@@ -95,7 +95,7 @@
         <h2 class="text-lg font-semibold text-slate-900">Repository contents</h2>
         <ul class="mt-3 space-y-2 text-sm text-slate-700">
           <li><a href="https://github.com/GP0ll0B/POLLOB-SPEC/blob/main/README.md" class="mono text-blue-600 hover:underline">README.md</a> — repository overview</li>
-          <li><a href="https://github.com/GP0ll0B/POLLOB-SPEC/blob/main/POLLOB-SPEC-001%20Formalized%20README%20(1).md" class="mono text-blue-600 hover:underline">POLLOB-SPEC-001 Formalized README</a> — draft project material</li>
+          <li><a href="https://github.com/GP0ll0B/POLLOB-SPEC/blob/main/IANA-REGISTRATION.md" class="mono text-blue-600 hover:underline">IANA-REGISTRATION.md</a> — proposed entries and submission status</li>
           <li><a href="https://github.com/GP0ll0B/POLLOB-SPEC/blob/main/.well-known/pollob-spec.json" class="mono text-blue-600 hover:underline">.well-known/pollob-spec.json</a> — discovery payload</li>
         </ul>
       </section>

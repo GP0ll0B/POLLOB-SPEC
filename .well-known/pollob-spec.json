@@ -1,6 +1,6 @@
 {
   "spec_version": "6.3.1",
-  "governance_endpoint": "https://gov.artificialintelligence.com/",
-  "parameter_register": "https://gov.artificialintelligence.com/register",
-  "audit_store": "https://gov.artificialintelligence.com/audit"
+  "governance_endpoint": "https://gp0ll0b.github.io/POLLOB-SPEC/",
+  "parameter_register": "https://gp0ll0b.github.io/POLLOB-SPEC/register/",
+  "audit_store": "https://gp0ll0b.github.io/POLLOB-SPEC/audit/"
 }

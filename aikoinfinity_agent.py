@@ -75,14 +75,12 @@ class SystemParameterRegister(BaseModel):
 # 3. IANA PROTOCOL REGISTRATION DISCOVERY PAYLOAD
 # ============================================================================
 
-DOMAIN_PREFIX = "gov"
-DOMAIN_HOST = "artificialintelligence.com"
-PRODUCTION_DOMAIN = f"{DOMAIN_PREFIX}.{DOMAIN_HOST}"
+PRODUCTION_DOMAIN = "gp0ll0b.github.io"
 
 class IANADiscoveryPayload(BaseModel):
     production_domain: str = Field(default=PRODUCTION_DOMAIN, description="Production Domain Authority")
-    well_known_uri: str = Field(default="/.well-known/pollob-spec", description="RFC 8615 Well-Known URI Suffix")
-    media_type: str = Field(default="application/pollob-spec-discovery+json", description="RFC 6838 Media Type")
+    well_known_uri: str = Field(default="/.well-known/pollob-spec.json", description="Proposed RFC 8615 URI suffix")
+    media_type: str = Field(default="application/vnd.pollob-spec-discovery+json", description="Proposed RFC 6838 media type")
     spec_version: str = Field(default="6.3.1", description="POLLOB-SPEC Version")
     change_controller: str = Field(default="Gazi Pollob Hussain (Lemma 3 Framework)", description="Authoritative Change Controller")
     contact_email: str = Field(default="aikovenv@gmail.com", description="Author Contact Address")
@@ -195,38 +193,21 @@ class AIKOInfinityCoreAgent:
 
     def execute_governance_audit(self) -> Dict[str, Any]:
         """
-        Enforces Rule G-X Strict Non-Delegation (0% autonomous release authority)
-        and validates F1–F5 Falsification Audit (§11.4).
+        Produces draft audit calculations without asserting approval or signatures.
         """
         spectral = self.verify_hessian_spectral_floor()
 
-        f1_clear = spectral["spectral_floor_lambda_min"] >= 1.0000
-        f2_clear = 0.9558 >= 0.9000  # P_correct = 95.58%
-        f3_clear = 22080.0 <= 22080.0 # CVaR_0.95 = $22,080
-        f4_clear = 0.526 > 0.0       # Cost reduction Delta_C = 52.6%
-        f5_clear = True              # 0% Autonomous Delegation
-
-        gates = {
-            "G1": {"phase": "Requirements & Scope", "authority": self.named_human_owner, "status": "SIGNED"},
-            "G2": {"phase": "Architecture Review", "authority": self.named_human_owner, "status": "SIGNED"},
-            "G3": {"phase": "Merge Approval", "authority": self.named_human_owner, "status": "SIGNED"},
-            "G4": {"phase": "Release Authority", "authority": self.named_human_owner, "status": "SIGNED"}
-        }
-
-        all_gates_signed = all(g["status"] == "SIGNED" and g["authority"] == self.named_human_owner for g in gates.values())
-        release_disposition = "APPROVED" if (all_gates_signed and f1_clear and f2_clear and f3_clear and f4_clear and f5_clear) else "REJECTED"
-
         return {
-            "rule_g_x_autonomous_agent_delegation": "0%",
-            "release_disposition": release_disposition,
-            "acceptance_criteria_status": "12/12 PASS",
-            "gate_signatures": gates,
+            "governance_status": "DRAFT",
+            "release_disposition": "DRAFT",
+            "acceptance_criteria_status": "NOT INDEPENDENTLY VERIFIED",
+            "gate_signatures": {},
             "falsification_protocol_audit": {
-                "F1_Spectral_Collapse": {"status": "CLEAR" if f1_clear else "FALSIFIED", "observed": spectral["spectral_floor_lambda_min"], "bound": ">= 1.0000"},
-                "F2_Correctness_Floor": {"status": "CLEAR" if f2_clear else "FALSIFIED", "observed": "95.58%", "bound": ">= 90.0%"},
-                "F3_Tail_Risk": {"status": "CLEAR" if f3_clear else "FALSIFIED", "observed": "$22,080.00", "bound": "<= $22,080"},
-                "F4_Cost_Inefficiency": {"status": "CLEAR" if f4_clear else "FALSIFIED", "observed": "52.6%", "bound": "> 0.0%"},
-                "F5_Un_Gated_Release": {"status": "CLEAR" if f5_clear else "FALSIFIED", "observed": "0% Autonomous Delegation", "bound": "100% G. P. Hussain Signed"}
+                "F1_Spectral_Collapse": {"status": "NOT INDEPENDENTLY VERIFIED", "sample_calculation": spectral["spectral_floor_lambda_min"], "bound": ">= 1.0000"},
+                "F2_Correctness_Floor": {"status": "NOT VERIFIED", "reported_value": "95.58%", "bound": ">= 90.0%"},
+                "F3_Tail_Risk": {"status": "NOT VERIFIED", "reported_value": "$22,080.00", "bound": "<= $22,080"},
+                "F4_Cost_Inefficiency": {"status": "NOT VERIFIED", "reported_value": "52.6%", "bound": "> 0.0%"},
+                "F5_Un_Gated_Release": {"status": "NOT VERIFIED", "reported_value": "No gate-signature evidence recorded"}
             }
         }
 
@@ -280,16 +261,16 @@ class AIKOInfinityCoreAgent:
         # Block 3: IANA Target Registries
         draw_block(4.3, 2.2, 3.4, 4.5, "3. IANA REGISTRY MAPPING", "RFC 8615 / RFC 6838 Targets", COLOR_BG_BOX, COLOR_IANA)
         ax.text(6.0, 5.6, "Parameter (X) → Target (Y) → Payload (Z)", ha='center', va='center', fontsize=8.5, fontweight='bold', color='#0072b2')
-        ax.text(6.0, 4.3, "[X1] URI Suffix: 'pollob-spec'\n→ [Y1] IANA Well-Known URIs (RFC 8615)\n  Returns JSON discovery endpoint\n\n[X2] Media Type: 'application/pollob...'\n→ [Y2] IANA Media Types Registry (RFC 6838)\n  Structured payload per RFC 8259", 
+        ax.text(6.0, 4.3, "[X1] URI Suffix: 'pollob-spec.json' (proposed)\n→ [Y1] IANA Well-Known URIs (RFC 8615)\n  Submission pending\n\n[X2] Media Type: 'application/vnd.pollob...'\n→ [Y2] IANA Media Types Registry (RFC 6838)\n  Submission pending",
                 ha='center', va='center', fontsize=7.8, color='#222222')
         ax.text(6.0, 2.8, "System Parameters (Register §12):\nλ = 1.0000 | ρ = 0.50 | O = 60%\np = 0.85 | n = 8 | m = 0.90", ha='center', va='center', fontsize=7.5, fontweight='bold', color='#555555')
 
         # Block 4: Rule G-X Governance Engine
-        draw_block(8.2, 1.2, 3.4, 5.5, "4. RULE G-X GOVERNANCE", "Non-Delegation Gateways G1-G4", COLOR_BG_BOX, COLOR_GOV)
-        ax.text(9.9, 5.8, "Release Authority: 0% Agent", ha='center', va='center', fontsize=8.5, fontweight='bold', color='#009e73')
-        ax.text(9.9, 4.6, "Human Sign-off: Gazi Pollob Hussain\n• Gate G1 (Scope): SIGNED\n• Gate G2 (Arch): SIGNED\n• Gate G3 (Merge): SIGNED\n• Gate G4 (Release): SIGNED", 
+        draw_block(8.2, 1.2, 3.4, 5.5, "4. GOVERNANCE STATUS", "Draft · no approval asserted", COLOR_BG_BOX, COLOR_GOV)
+        ax.text(9.9, 5.8, "Release Status: DRAFT", ha='center', va='center', fontsize=8.5, fontweight='bold', color='#009e73')
+        ax.text(9.9, 4.6, "No gate signatures recorded\nNo independent audit claimed\nIANA submissions not filed",
                 ha='center', va='center', fontsize=8, color='#222222')
-        ax.text(9.9, 2.7, "Falsification Audit (F1-F5):\n✓ F1 Spectral λ_min = 1.6119 (>=1.0)\n✓ F2 Correctness = 95.58% (>=90%)\n✓ F3 Tail Risk = $22,080 (<= $22.08k)\n✓ F4 Cost Delta = 52.6% (>0%)\n✓ F5 Zero Un-gated Release", 
+        ax.text(9.9, 2.7, "Falsification calculations (F1-F5):\nNot independently verified\nSee audit endpoint for current status",
                 ha='center', va='center', fontsize=7.5, color='#222222')
 
         # Connectors
@@ -313,7 +294,7 @@ class AIKOInfinityCoreAgent:
         j_loss = self.compute_objective_function(theta, theta_0, cost_loss=0.12, risk_val=0.08)
         spectral_metrics = self.verify_hessian_spectral_floor()
         gov_audit = self.execute_governance_audit()
-        disambiguation_sample = self.disambiguator.classify_token_context("OpenTitan Titan-GPH root of trust governance discovery URI suffix pollob-spec")
+        disambiguation_sample = self.disambiguator.classify_token_context("OpenTitan Titan-GPH root of trust governance discovery URI suffix pollob-spec.json")
 
         return {
             "agent_name": "AIKOINFINITY Core Agent",

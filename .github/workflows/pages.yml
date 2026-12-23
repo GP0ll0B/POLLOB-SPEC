@@ -8,6 +8,8 @@ on:
       - "index.html"
       - ".well-known/**"
       - "_config.yml"
+      - "register/**"
+      - "audit/**"
   workflow_dispatch:
 
 permissions:
