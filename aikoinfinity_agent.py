@@ -326,11 +326,13 @@ def main():
     agent = AIKOInfinityCoreAgent(profile, params, iana)
     results = agent.run_agent_pipeline()
 
-    # Generate architecture diagram PNG
-    os.makedirs("/workspace/scratch", exist_ok=True)
-    scratch_diagram = "/workspace/scratch/pollob_iana_architecture.png"
-    agent.generate_visual_architecture_diagram(scratch_diagram)
-    
+    # Optional first argument sets the output file.
+    default = os.path.join("output", "pollob_iana_architecture.png")
+    diagram_path = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else default)
+    os.makedirs(os.path.dirname(diagram_path), exist_ok=True)
+    agent.generate_visual_architecture_diagram(diagram_path)
+    print(f"Diagram saved to {diagram_path}", file=sys.stderr)
+
     # Print system status JSON
     print(json.dumps(results, indent=2))
 

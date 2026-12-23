@@ -23,3 +23,7 @@ The proposed Well-Known URI suffix `pollob-spec.json` and media type `applicatio
 ## Contact
 
 Gazi Pollob Hussain — [aikovenv@gmail.com](mailto:aikovenv@gmail.com)
+
+## Generate the architecture diagram
+
+Run `python aikoinfinity_agent.py` to save the diagram to `output/pollob_iana_architecture.png`, or pass a destination path as the first argument.
