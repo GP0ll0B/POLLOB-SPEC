@@ -1,0 +1,4 @@
+/.well-known/pollob-spec
+  Content-Type: application/vnd.pollob-spec-discovery+json
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

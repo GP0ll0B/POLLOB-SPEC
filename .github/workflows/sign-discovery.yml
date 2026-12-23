@@ -1,0 +1,74 @@
+name: Sign Discovery and Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".well-known/pollob-spec-discovery.json"
+      - "schemas/pollob-spec-discovery-v6.3.1.schema.json"
+      - "scripts/sign_and_publish.py"
+      - "index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pollob-spec-sign-pages
+  cancel-in-progress: false
+
+jobs:
+  sign-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install signing dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install cryptography jsonschema
+
+      - name: Validate and sign discovery
+        env:
+          POLLOB_ED25519_SEED_B64URL: ${{ secrets.POLLOB_ED25519_SEED_B64URL }}
+        run: python scripts/sign_and_publish.py
+
+      - name: Commit signed artifacts
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .well-known/pollob-spec-discovery.json index.html
+          if git diff --cached --quiet; then
+            echo "No signed artifact changes detected."
+          else
+            git commit -m "chore(spec): sign discovery payload and publish registry digest [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
