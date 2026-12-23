@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gov.artificialintelligence.com/schemas/pollob-spec-discovery-v6.3.1.schema.json",
+  "title": "POLLOB-SPEC discovery document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "governance_endpoint",
+    "parameter_register",
+    "audit_store",
+    "well_known_uri",
+    "media_type",
+    "production_domain",
+    "change_controller",
+    "contact_email"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "6.3.1"
+    },
+    "governance_endpoint": {
+      "$ref": "#/$defs/httpsUrl"
+    },
+    "parameter_register": {
+      "$ref": "#/$defs/httpsUrl"
+    },
+    "audit_store": {
+      "$ref": "#/$defs/httpsUrl"
+    },
+    "well_known_uri": {
+      "const": "/.well-known/pollob-spec"
+    },
+    "media_type": {
+      "const": "application/vnd.pollob-spec-discovery+json"
+    },
+    "production_domain": {
+      "const": "gov.artificialintelligence.com"
+    },
+    "change_controller": {
+      "const": "Gazi Pollob Hussain"
+    },
+    "contact_email": {
+      "type": "string",
+      "format": "email"
+    }
+  },
+  "$defs": {
+    "httpsUrl": {
+      "type": "string",
+      "pattern": "^https://[A-Za-z0-9.-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@%/?#-]*)?$"
+    }
+  }
+}
