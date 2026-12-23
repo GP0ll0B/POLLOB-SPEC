@@ -25,8 +25,8 @@
 
 </div>
 
-> [!IMPORTANT]
-> **Rule G-X (Strict Non-Delegation) &amp; Axiom A1:** Autonomous agents hold **0%** release authority. Gates **G1–G4** were executed and signed exclusively by the Engineering Owner (**Gazi Pollob Hussain**) via role-based self-review.
+> [!CAUTION]
+> **Archived, author-provided draft material.** This document contains historical approval, gate, and metric statements that are not independently verified and are not the current project status. The current specification is a draft; no IANA registration, standards-body review, independent audit, or gate signatures are claimed. See [README.md](README.md) and [IANA-REGISTRATION.md](IANA-REGISTRATION.md).
 
 ---
 

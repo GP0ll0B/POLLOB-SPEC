@@ -2,7 +2,6 @@ import base64
 import hashlib
 import json
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -11,10 +10,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from jsonschema import FormatChecker, ValidationError, validate
 
 
-DISCOVERY_PATH = Path(".well-known/pollob-spec-discovery.json")
-WELL_KNOWN_PATH = Path(".well-known/pollob-spec")
+DISCOVERY_PATH = Path(".well-known/pollob-spec.json")
+SIGNATURE_PATH = Path(".well-known/pollob-spec.json.sig.json")
 SCHEMA_PATH = Path("schemas/pollob-spec-discovery-v6.3.1.schema.json")
-HTML_PATH = Path("index.html")
 
 
 def canonicalize_json(value):
@@ -77,7 +75,6 @@ def main():
         allow_nan=False,
     ) + "\n"
     DISCOVERY_PATH.write_text(formatted_wire_str, encoding="utf-8", newline="\n")
-    WELL_KNOWN_PATH.write_text(formatted_wire_str, encoding="utf-8", newline="\n")
     wire_bytes = formatted_wire_str.encode("utf-8")
 
     sha256_b64 = base64.b64encode(hashlib.sha256(wire_bytes).digest()).decode("ascii")
@@ -93,42 +90,18 @@ def main():
         )
     )
 
-    html = HTML_PATH.read_text(encoding="utf-8")
-    escaped_payload = formatted_wire_str.strip().replace("\\", "\\\\").replace("`", "\\`")
-    defaults_block = (
-        "const PUBLISHED_DEFAULTS = {\n"
-        f"        payload: `{escaped_payload}`,\n"
-        f'        digest: "{content_digest}",\n'
-        f'        pubkey: "{pubkey_b64url}",\n'
-        f'        signature: "{signature_b64url}"\n'
-        "      };"
+    signature_metadata = {
+        "content_digest": content_digest,
+        "signature_algorithm": "Ed25519",
+        "signature_input": "UTF-8 JSON with sorted keys and no insignificant whitespace",
+        "signature": signature_b64url,
+        "public_key": pubkey_b64url,
+    }
+    SIGNATURE_PATH.write_text(
+        json.dumps(signature_metadata, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
-    html, count_js = re.subn(
-        r"const PUBLISHED_DEFAULTS = \{[\s\S]*?\};",
-        defaults_block,
-        html,
-        count=1,
-    )
-    if count_js != 1:
-        raise RuntimeError("Failed to locate PUBLISHED_DEFAULTS block in index.html")
-
-    html = re.sub(
-        r"Content-Digest: sha-256=:[^:\s]+:",
-        f"Content-Digest: {content_digest}",
-        html,
-    )
-    html = re.sub(
-        r"X-Spec-Signature: [A-Za-z0-9_-]+",
-        f"X-Spec-Signature: {signature_b64url}",
-        html,
-    )
-    html = re.sub(
-        r"X-Spec-Public-Key: [A-Za-z0-9_-]+",
-        f"X-Spec-Public-Key: {pubkey_b64url}",
-        html,
-    )
-
-    HTML_PATH.write_text(html, encoding="utf-8", newline="\n")
     print(
         f"Signed v{payload['spec_version']} "
         f"| Digest: {content_digest} "

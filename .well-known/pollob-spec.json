@@ -1,0 +1,6 @@
+{
+  "spec_version": "6.3.1",
+  "governance_endpoint": "https://gp0ll0b.github.io/POLLOB-SPEC/",
+  "parameter_register": "https://gp0ll0b.github.io/POLLOB-SPEC/register/",
+  "audit_store": "https://gp0ll0b.github.io/POLLOB-SPEC/audit/"
+}
